@@ -1,20 +1,38 @@
 # agent-web-launchers
 
-本机 agent CLI 的 Web 启动脚本。
+本机 agent CLI 的 Web 启动脚本，用一条命令把 agent 的 Web 界面开放给局域网浏览器访问。
 
-| 仓库文件 | 本机位置 |
-| --- | --- |
-| `bin/dsh` | `~/opts/bin/dsh` |
-| `bin/agy` | `~/opts/bin/agy` |
-| `antigravity/hub-proxy.js` | `~/opts/antigravity/hub-proxy.js` |
+## 包含
 
-把文件放到对应位置后创建软链接：
+| 文件 | 本机位置 | 说明 |
+| --- | --- | --- |
+| `bin/dsh` | `~/opts/bin/dsh` | DSH 启动脚本 |
+| `bin/agy` | `~/opts/bin/agy` | Antigravity 启动脚本 |
+| `antigravity/hub-proxy.js` | `~/opts/antigravity/hub-proxy.js` | Antigravity 局域网反向代理 |
+
+## 使用
+
+把文件放到对应位置并创建软链接：
 
 ```bash
 ln -sfn ~/opts/bin/dsh ~/.local/bin/dsh
 ln -sfn ~/opts/bin/agy ~/.local/bin/agy
 ```
 
-`dsh` 不带参数时启动 DSH 网页服务，监听 3080；`agy` 不带参数时启动 Antigravity Web 服务，局域网访问端口为 4401，其他参数传给官方 CLI。
+不带参数运行时，启动 Web 服务：
 
-`agy` 依赖 `~/opts/antigravity/antigravity`、`~/opts/bin/proxy` 和 Node.js。hub 内部监听 `127.0.0.1:4400`，反向代理监听局域网 `4401`。
+```bash
+dsh
+agy
+```
+
+带参数运行时，参数原样交给各自的官方 CLI，例如：
+
+```bash
+agy login --no-browser
+```
+
+## 文档
+
+- [DSH](docs/dsh.md)
+- [Antigravity](docs/antigravity.md)
